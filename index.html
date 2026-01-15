@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AtlasBank - Seu banco digital</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <button class="mobile-menu-toggle" id="mobile-menu-toggle"><i data-lucide="menu"></i></button>
+            <div class="logo">
+                <h1><i data-lucide="landmark"></i> AtlasBank</h1>
+            </div>
+            <div class="header-actions">
+                <button id="theme-toggle" class="btn-icon" title="Alternar tema"><i data-lucide="moon" id="theme-icon"></i></button>
+                <div class="user-info" id="user-info-btn">
+                    <div class="user-avatar" id="user-avatar">U</div>
+                    <span id="user-name">Usuário</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sidebar Overlay -->
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar" id="sidebar">
+            <nav class="nav-menu">
+                <button class="nav-item active" data-section="home">
+                    <span class="icon"><i data-lucide="home"></i></span>
+                    <span>Início</span>
+                </button>
+                <button class="nav-item" data-section="pix">
+                    <span class="icon"><i data-lucide="arrow-right-left"></i></span>
+                    <span>PIX</span>
+                </button>
+                <button class="nav-item" data-section="transferencia">
+                    <span class="icon"><i data-lucide="repeat"></i></span>
+                    <span>Transferência</span>
+                </button>
+                <button class="nav-item" data-section="boleto">
+                    <span class="icon"><i data-lucide="file-text"></i></span>
+                    <span>Pagar Boleto</span>
+                </button>
+                <button class="nav-item" data-section="emprestimo">
+                    <span class="icon"><i data-lucide="banknote"></i></span>
+                    <span>Empréstimo</span>
+                </button>
+                <button class="nav-item" data-section="investimentos">
+                    <span class="icon"><i data-lucide="trending-up"></i></span>
+                    <span>Investimentos</span>
+                </button>
+                <button class="nav-item" data-section="fgts">
+                    <span class="icon"><i data-lucide="piggy-bank"></i></span>
+                    <span>FGTS</span>
+                </button>
+                <button class="nav-item" data-section="loteria">
+                    <span class="icon"><i data-lucide="ticket"></i></span>
+                    <span>Loteria</span>
+                </button>
+                <button class="nav-item" data-section="seguros">
+                    <span class="icon"><i data-lucide="shield"></i></span>
+                    <span>Seguros</span>
+                </button>
+                <button class="nav-item" data-section="recarga">
+                    <span class="icon"><i data-lucide="smartphone"></i></span>
+                    <span>Recarga</span>
+                </button>
+                <button class="nav-item" data-section="cartao">
+                    <span class="icon"><i data-lucide="credit-card"></i></span>
+                    <span>Cartão de Crédito</span>
+                </button>
+            </nav>
+        </aside>
+
+        <!-- Content Area -->
+        <main class="content">
+            <!-- Home Section -->
+            <section id="home" class="section active">
+                <div class="welcome">
+                    <h2>Olá, <span id="welcome-name">Usuário</span>!</h2>
+                    <p class="subtitle">Bem-vindo ao seu banco digital</p>
+                </div>
+
+                <div class="balance-card">
+                    <div class="balance-header">
+                        <h3>Saldo em Conta</h3>
+                        <button id="toggle-balance" class="btn-icon"><i data-lucide="eye" id="balance-eye-icon"></i></button>
+                    </div>
+                    <div class="balance-amount">
+                        <span id="balance-display">R$ ••••••</span>
+                    </div>
+                    <div class="account-info">
+                        <p>Conta Corrente</p>
+                        <p>Ag: 0001 | Conta: <span id="account-number">12345-6</span></p>
+                    </div>
+                </div>
+
+                <div class="quick-actions">
+                    <h3>Ações Rápidas</h3>
+                    <div class="actions-grid">
+                        <button class="action-btn" data-action="pix">
+                            <span class="action-icon"><i data-lucide="arrow-right-left"></i></span>
+                            <span>PIX</span>
+                        </button>
+                        <button class="action-btn" data-action="transferencia">
+                            <span class="action-icon"><i data-lucide="repeat"></i></span>
+                            <span>Transferir</span>
+                        </button>
+                        <button class="action-btn" data-action="boleto">
+                            <span class="action-icon"><i data-lucide="file-text"></i></span>
+                            <span>Boleto</span>
+                        </button>
+                        <button class="action-btn" data-action="recarga">
+                            <span class="action-icon"><i data-lucide="smartphone"></i></span>
+                            <span>Recarga</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="recent-transactions">
+                    <h3>Últimas Transações</h3>
+                    <div id="transactions-list" class="transactions-list">
+                        <!-- Transações serão inseridas aqui -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- PIX Section -->
+            <section id="pix" class="section">
+                <h2>PIX</h2>
+                <div class="form-card">
+                    <div class="tabs">
+                        <button class="tab-btn active" data-tab="pix-enviar">Enviar</button>
+                        <button class="tab-btn" data-tab="pix-receber">Receber</button>
+                    </div>
+
+                    <div id="pix-enviar" class="tab-content active">
+                        <form id="pix-form">
+                            <div class="form-group">
+                                <label>Tipo de Chave</label>
+                                <select id="pix-key-type" required>
+                                    <option value="cpf">CPF</option>
+                                    <option value="email">E-mail</option>
+                                    <option value="telefone">Telefone</option>
+                                    <option value="aleatoria">Chave Aleatória</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Chave PIX</label>
+                                <input type="text" id="pix-key" placeholder="Digite a chave PIX" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Valor (R$)</label>
+                                <input type="number" id="pix-value" placeholder="0,00" step="0.01" min="0.01" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Descrição (opcional)</label>
+                                <input type="text" id="pix-description" placeholder="Descrição da transferência">
+                            </div>
+                            <button type="submit" class="btn btn-primary">Enviar PIX</button>
+                        </form>
+                    </div>
+
+                    <div id="pix-receber" class="tab-content">
+                        <div class="pix-receive">
+                            <h3>Minhas Chaves PIX</h3>
+                            <div class="pix-keys">
+                                <div class="pix-key-item">
+                                    <span class="key-type">CPF</span>
+                                    <span class="key-value" id="pix-cpf">123.456.789-00</span>
+                                </div>
+                                <div class="pix-key-item">
+                                    <span class="key-type">E-mail</span>
+                                    <span class="key-value" id="pix-email">usuario@email.com</span>
+                                </div>
+                                <div class="pix-key-item">
+                                    <span class="key-type">Telefone</span>
+                                    <span class="key-value" id="pix-phone">(11) 98765-4321</span>
+                                </div>
+                            </div>
+                            <button class="btn btn-secondary" id="generate-qr">Gerar QR Code</button>
+                            <div id="qr-code-container" class="qr-code hidden">
+                                <p>QR Code gerado com sucesso!</p>
+                                <div class="qr-placeholder"><i data-lucide="qr-code" style="width: 100px; height: 100px;"></i></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Transferência Section -->
+            <section id="transferencia" class="section">
+                <h2>Transferência</h2>
+                <div class="form-card">
+                    <form id="transfer-form">
+                        <div class="form-group">
+                            <label>Banco</label>
+                            <select id="transfer-bank" required>
+                                <option value="">Selecione o banco</option>
+                                <option value="001">Banco do Brasil</option>
+                                <option value="033">Santander</option>
+                                <option value="104">Caixa Econômica</option>
+                                <option value="237">Bradesco</option>
+                                <option value="341">Itaú</option>
+                                <option value="260">Nubank</option>
+                                <option value="077">Inter</option>
+                            </select>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Agência</label>
+                                <input type="text" id="transfer-agency" placeholder="0000" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Conta</label>
+                                <input type="text" id="transfer-account" placeholder="00000-0" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Nome do Favorecido</label>
+                            <input type="text" id="transfer-name" placeholder="Nome completo" required>
+                        </div>
+                        <div class="form-group">
+                            <label>CPF/CNPJ</label>
+                            <input type="text" id="transfer-document" placeholder="000.000.000-00" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Valor (R$)</label>
+                            <input type="number" id="transfer-value" placeholder="0,00" step="0.01" min="0.01" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Descrição (opcional)</label>
+                            <input type="text" id="transfer-description" placeholder="Descrição da transferência">
+                        </div>
+                        <button type="submit" class="btn btn-primary">Transferir</button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Boleto Section -->
+            <section id="boleto" class="section">
+                <h2>Pagar Boleto</h2>
+                <div class="form-card">
+                    <form id="boleto-form">
+                        <div class="form-group">
+                            <label>Código de Barras ou Linha Digitável</label>
+                            <input type="text" id="boleto-code" placeholder="00000.00000 00000.000000 00000.000000 0 00000000000000" required>
+                        </div>
+                        <button type="button" class="btn btn-secondary" id="validate-boleto">Validar Boleto</button>
+                        
+                        <div id="boleto-details" class="boleto-details hidden">
+                            <h3>Detalhes do Boleto</h3>
+                            <div class="detail-item">
+                                <span class="detail-label">Beneficiário:</span>
+                                <span class="detail-value" id="boleto-beneficiary">-</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Valor:</span>
+                                <span class="detail-value" id="boleto-value">R$ 0,00</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Vencimento:</span>
+                                <span class="detail-value" id="boleto-due">-</span>
+                            </div>
+                            <button type="button" class="btn btn-secondary" id="add-boleto-list">Adicionar à Lista</button>
+                            <button type="submit" class="btn btn-primary">Pagar Agora</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="form-card" id="multi-boleto-container">
+                    <h3>Boletos Selecionados</h3>
+                    <div id="boleto-list" class="transactions-list">
+                        <p class="empty-state">Nenhum boleto adicionado</p>
+                    </div>
+                    <div class="multi-pay-summary hidden" id="boleto-summary">
+                        <div class="summary-item">
+                            <span>Total (0 boletos):</span>
+                            <span id="boleto-total-value">R$ 0,00</span>
+                        </div>
+                        <button class="btn btn-primary" id="pay-multiple-boletos">Pagar Selecionados</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Empréstimo Section -->
+            <section id="emprestimo" class="section">
+                <h2>Empréstimo</h2>
+                <div class="form-card">
+                    <div class="loan-info">
+                        <h4>Simule seu empréstimo</h4>
+                        <p>Taxas a partir de 1,99% ao mês</p>
+                    </div>
+                    
+                    <form id="loan-form">
+                        <div class="form-group">
+                            <label>Valor Desejado (R$)</label>
+                            <input type="number" id="loan-amount" placeholder="1000" step="100" min="100" max="50000" required>
+                            <small>Limite disponível: R$ 50.000,00</small>
+                        </div>
+                        <div class="form-group">
+                            <label>Número de Parcelas</label>
+                            <select id="loan-installments" required>
+                                <option value="6">6x</option>
+                                <option value="12">12x</option>
+                                <option value="18">18x</option>
+                                <option value="24">24x</option>
+                                <option value="36">36x</option>
+                                <option value="48">48x</option>
+                            </select>
+                        </div>
+                        <button type="button" class="btn btn-secondary" id="simulate-loan">Simular</button>
+                        
+                        <div id="loan-simulation" class="simulation-result hidden">
+                            <h4>Resultado da Simulação</h4>
+                            <div class="result-item">
+                                <span class="result-label">Valor Solicitado:</span>
+                                <span class="result-value" id="sim-amount">R$ 0,00</span>
+                            </div>
+                            <div class="result-item">
+                                <span class="result-label">Taxa de Juros:</span>
+                                <span class="result-value" id="sim-rate">1,99% a.m.</span>
+                            </div>
+                            <div class="result-item">
+                                <span class="result-label">Parcelas:</span>
+                                <span class="result-value" id="sim-installments">0x</span>
+                            </div>
+                            <div class="result-item">
+                                <span class="result-label">Valor da Parcela:</span>
+                                <span class="result-value" id="sim-installment-value">R$ 0,00</span>
+                            </div>
+                            <div class="result-item">
+                                <span class="result-label">Total a Pagar:</span>
+                                <span class="result-value" id="sim-total">R$ 0,00</span>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Contratar Empréstimo</button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Investimentos Section -->
+            <section id="investimentos" class="section">
+                <h2>Investimentos</h2>
+                
+                <div class="investment-summary">
+                    <h3>Total Investido</h3>
+                    <div class="total-invested" id="total-invested">R$ 0,00</div>
+                    <div class="investment-return">
+                        Rendimento: <span id="total-earnings">R$ 0,00</span>
+                    </div>
+                </div>
+
+                <div class="form-card">
+                    <div class="tabs">
+                        <button class="tab-btn active" data-tab="invest-caixinhas">Caixinhas</button>
+                        <button class="tab-btn" data-tab="invest-renda-fixa">Renda Fixa</button>
+                        <button class="tab-btn" data-tab="invest-renda-variavel">Renda Variável</button>
+                        <button class="tab-btn" data-tab="invest-acoes">Ações</button>
+                        <button class="tab-btn" data-tab="invest-cripto">Criptomoedas</button>
+                    </div>
+
+                    <!-- Caixinhas Tab -->
+                    <div id="invest-caixinhas" class="tab-content active">
+                        <h3>Criar Nova Caixinha</h3>
+                        <form id="create-box-form">
+                            <div class="form-group">
+                                <label>Nome da Caixinha</label>
+                                <input type="text" id="box-name" placeholder="Ex: Viagem, Carro, Casa..." required>
+                            </div>
+                            <div class="form-group">
+                                <label>Valor Inicial (R$)</label>
+                                <input type="number" id="box-initial-value" placeholder="0,00" step="0.01" min="0.01" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Meta (R$)</label>
+                                <input type="number" id="box-goal" placeholder="0,00" step="0.01" min="0.01" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Criar Caixinha</button>
+                        </form>
+
+                        <div class="investment-boxes" id="boxes-container">
+                            <div id="boxes-list" class="investment-boxes">
+                                <!-- Caixinhas serão inseridas aqui -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Renda Fixa Tab -->
+                    <div id="invest-renda-fixa" class="tab-content">
+                        <h3>Produtos de Renda Fixa</h3>
+                        <div class="investment-products" id="renda-fixa-list">
+                            <!-- Produtos de renda fixa serão inseridos aqui -->
+                        </div>
+                    </div>
+
+                    <!-- Renda Variável Tab -->
+                    <div id="invest-renda-variavel" class="tab-content">
+                        <h3>Fundos e ETFs</h3>
+                        <div class="investment-products" id="renda-variavel-list">
+                            <!-- Produtos de renda variável serão inseridos aqui -->
+                        </div>
+                    </div>
+
+                    <!-- Ações Tab -->
+                    <div id="invest-acoes" class="tab-content">
+                        <h3>Ações Brasileiras</h3>
+                        <div class="stock-search">
+                            <input type="text" id="stock-search" placeholder="Buscar ação..." class="form-control">
+                        </div>
+                        <div id="stock-chart-container" class="chart-container">
+                            <canvas id="stock-chart"></canvas>
+                        </div>
+                        <div class="investment-products" id="acoes-list">
+                            <!-- Ações serão inseridas aqui -->
+                        </div>
+                    </div>
+
+                    <!-- Criptomoedas Tab -->
+                    <div id="invest-cripto" class="tab-content">
+                        <h3>Criptomoedas</h3>
+                        <div id="crypto-chart-container" class="chart-container">
+                            <canvas id="crypto-chart"></canvas>
+                        </div>
+                        <div class="investment-products" id="cripto-list">
+                            <!-- Criptomoedas serão inseridas aqui -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Recarga Section -->
+            <section id="recarga" class="section">
+                <h2>Recarga de Celular</h2>
+                <div class="form-card">
+                    <form id="recharge-form">
+                        <div class="form-group">
+                            <label>Operadora</label>
+                            <select id="recharge-operator" required>
+                                <option value="">Selecione a operadora</option>
+                                <option value="vivo">Vivo</option>
+                                <option value="claro">Claro</option>
+                                <option value="tim">TIM</option>
+                                <option value="oi">Oi</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Número do Celular</label>
+                            <input type="tel" id="recharge-phone" placeholder="(00) 00000-0000" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Valor da Recarga</label>
+                            <div class="value-options">
+                                <button type="button" class="value-btn" data-value="10">R$ 10</button>
+                                <button type="button" class="value-btn" data-value="20">R$ 20</button>
+                                <button type="button" class="value-btn" data-value="30">R$ 30</button>
+                                <button type="button" class="value-btn" data-value="50">R$ 50</button>
+                                <button type="button" class="value-btn" data-value="100">R$ 100</button>
+                            </div>
+                            <input type="number" id="recharge-value" placeholder="Ou digite o valor" step="5" min="10" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Fazer Recarga</button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Cartão de Crédito Section -->
+            <section id="cartao" class="section">
+                <h2>Cartão de Crédito</h2>
+                
+                <div class="credit-card-visual">
+                    <div class="card-chip"></div>
+                    <div class="card-number" id="card-number">**** **** **** 1234</div>
+                    <div class="card-info">
+                        <div class="card-holder">
+                            <span class="card-label">Titular</span>
+                            <span id="card-holder-name">USUARIO</span>
+                        </div>
+                        <div class="card-expiry">
+                            <span class="card-label">Validade</span>
+                            <span>12/28</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="invoice-summary">
+                    <h3>Resumo da Fatura</h3>
+                    <div class="invoice-item">
+                        <span class="invoice-label">Fatura Atual</span>
+                        <span class="invoice-value" id="current-invoice">R$ 0,00</span>
+                    </div>
+                    <div class="invoice-item">
+                        <span class="invoice-label">Vencimento</span>
+                        <span class="invoice-value" id="invoice-due-date">-</span>
+                    </div>
+                    <div class="invoice-item">
+                        <span class="invoice-label">Limite Disponível</span>
+                        <span class="invoice-value" id="available-limit">R$ 5.000,00</span>
+                    </div>
+                    <div class="invoice-item">
+                        <span class="invoice-label">Limite Total</span>
+                        <span class="invoice-value total">R$ 5.000,00</span>
+                    </div>
+                </div>
+
+                <div class="form-card">
+                    <div class="invoice-transactions">
+                        <h4>Transações da Fatura</h4>
+                        <p class="manual-instruction">Selecione as transações que deseja pagar agora</p>
+                        <div id="invoice-transactions">
+                            <p class="empty-state">Nenhuma transação neste mês</p>
+                        </div>
+                    </div>
+                    
+                    <div class="multi-pay-summary hidden" id="invoice-summary">
+                        <div class="summary-item">
+                            <span>Selecionado (0 itens):</span>
+                            <span id="invoice-total-value">R$ 0,00</span>
+                        </div>
+                        <button class="btn btn-primary" id="pay-selected-invoices">Pagar Selecionados</button>
+                    </div>
+                    <button class="btn btn-secondary" id="pay-invoice">Pagar Fatura Total</button>
+                </div>
+            </section>
+
+            <!-- FGTS Section -->
+            <section id="fgts" class="section">
+                <h2>Saque FGTS</h2>
+                
+                <div class="fgts-balance">
+                    <h3>Saldo Disponível</h3>
+                    <div class="total-invested" id="fgts-balance">R$ 0,00</div>
+                </div>
+
+                <div class="form-card">
+                    <h3>Solicitar Saque</h3>
+                    <form id="fgts-form">
+                        <div class="form-group">
+                            <label>Modalidade de Saque</label>
+                            <select id="fgts-modality" required>
+                                <option value="">Selecione a modalidade</option>
+                                <option value="aniversario">Saque-Aniversário</option>
+                                <option value="imovel">Compra de Imóvel</option>
+                                <option value="demissao">Demissão sem Justa Causa</option>
+                                <option value="aposentadoria">Aposentadoria</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Valor a Sacar (R$)</label>
+                            <input type="number" id="fgts-value" placeholder="0,00" step="0.01" min="0.01" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Conta para Depósito</label>
+                            <select id="fgts-account" required>
+                                <option value="corrente">Conta Corrente AtlasBank</option>
+                                <option value="poupanca">Poupança AtlasBank</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Solicitar Saque</button>
+                    </form>
+                </div>
+
+                <div class="form-card">
+                    <h3>Histórico de Saques</h3>
+                    <div id="fgts-history" class="transactions-list">
+                        <p class="empty-state">Nenhum saque realizado</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Loteria Section -->
+            <section id="loteria" class="section">
+                <h2>Loteria Virtual</h2>
+                
+                <div class="form-card">
+                    <div class="tabs">
+                        <button class="tab-btn active" data-tab="loteria-megasena">Mega-Sena</button>
+                        <button class="tab-btn" data-tab="loteria-quina">Quina</button>
+                        <button class="tab-btn" data-tab="loteria-lotofacil">Lotofácil</button>
+                    </div>
+
+                    <!-- Mega-Sena Tab -->
+                    <div id="loteria-megasena" class="tab-content active">
+                        <h3>Mega-Sena</h3>
+                        <p>Escolha 6 números de 1 a 60</p>
+                        
+                        <div class="lottery-selection-mode">
+                            <button class="mode-btn active" data-mode="random" data-type="megasena">🎲 Gerar Aleatório</button>
+                            <button class="mode-btn" data-mode="manual" data-type="megasena">✋ Escolher Manualmente</button>
+                        </div>
+                        
+                        <div class="lottery-numbers" id="megasena-numbers">
+                            <!-- Números serão gerados aqui -->
+                        </div>
+                        
+                        <div id="megasena-manual-grid" class="lottery-manual-grid" style="display: none;">
+                            <p class="manual-instruction">Clique nos números para selecioná-los (6 números)</p>
+                            <div class="number-grid" id="megasena-number-grid"></div>
+                            <div class="selected-numbers">
+                                <strong>Selecionados:</strong>
+                                <div class="selected-display" id="megasena-selected"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="lottery-actions">
+                            <button class="btn btn-secondary" id="generate-megasena">Gerar Números</button>
+                            <button class="btn btn-primary" id="bet-megasena">Apostar (R$ 5,00)</button>
+                        </div>
+                    </div>
+
+                    <!-- Quina Tab -->
+                    <div id="loteria-quina" class="tab-content">
+                        <h3>Quina</h3>
+                        <p>Escolha 5 números de 1 a 80</p>
+                        
+                        <div class="lottery-selection-mode">
+                            <button class="mode-btn active" data-mode="random" data-type="quina">🎲 Gerar Aleatório</button>
+                            <button class="mode-btn" data-mode="manual" data-type="quina">✋ Escolher Manualmente</button>
+                        </div>
+                        
+                        <div class="lottery-numbers" id="quina-numbers">
+                            <!-- Números serão gerados aqui -->
+                        </div>
+                        
+                        <div id="quina-manual-grid" class="lottery-manual-grid" style="display: none;">
+                            <p class="manual-instruction">Clique nos números para selecioná-los (5 números)</p>
+                            <div class="number-grid" id="quina-number-grid"></div>
+                            <div class="selected-numbers">
+                                <strong>Selecionados:</strong>
+                                <div class="selected-display" id="quina-selected"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="lottery-actions">
+                            <button class="btn btn-secondary" id="generate-quina">Gerar Números</button>
+                            <button class="btn btn-primary" id="bet-quina">Apostar (R$ 2,50)</button>
+                        </div>
+                    </div>
+
+                    <!-- Lotofácil Tab -->
+                    <div id="loteria-lotofacil" class="tab-content">
+                        <h3>Lotofácil</h3>
+                        <p>Escolha 15 números de 1 a 25</p>
+                        
+                        <div class="lottery-selection-mode">
+                            <button class="mode-btn active" data-mode="random" data-type="lotofacil">🎲 Gerar Aleatório</button>
+                            <button class="mode-btn" data-mode="manual" data-type="lotofacil">✋ Escolher Manualmente</button>
+                        </div>
+                        
+                        <div class="lottery-numbers" id="lotofacil-numbers">
+                            <!-- Números serão gerados aqui -->
+                        </div>
+                        
+                        <div id="lotofacil-manual-grid" class="lottery-manual-grid" style="display: none;">
+                            <p class="manual-instruction">Clique nos números para selecioná-los (15 números)</p>
+                            <div class="number-grid" id="lotofacil-number-grid"></div>
+                            <div class="selected-numbers">
+                                <strong>Selecionados:</strong>
+                                <div class="selected-display" id="lotofacil-selected"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="lottery-actions">
+                            <button class="btn btn-secondary" id="generate-lotofacil">Gerar Números</button>
+                            <button class="btn btn-primary" id="bet-lotofacil">Apostar (R$ 3,00)</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-card">
+                    <h3>Minhas Apostas</h3>
+                    <div id="lottery-history" class="transactions-list">
+                        <p class="empty-state">Nenhuma aposta realizada</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Seguros Section -->
+            <section id="seguros" class="section">
+                <h2>Seguros</h2>
+                
+                <div class="form-card">
+                    <div class="tabs">
+                        <button class="tab-btn active" data-tab="seguro-residencial">Residencial</button>
+                        <button class="tab-btn" data-tab="seguro-auto">Auto</button>
+                    </div>
+
+                    <!-- Seguro Residencial Tab -->
+                    <div id="seguro-residencial" class="tab-content active">
+                        <h3>Seguro Residencial</h3>
+                        <form id="seguro-residencial-form">
+                            <div class="form-group">
+                                <label>Tipo de Imóvel</label>
+                                <select id="home-type" required>
+                                    <option value="">Selecione</option>
+                                    <option value="apartamento">Apartamento</option>
+                                    <option value="casa">Casa</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Valor do Imóvel (R$)</label>
+                                <input type="number" id="home-value" placeholder="0,00" step="1000" min="50000" required>
+                            </div>
+                            <div class="form-group">
+                                <label>CEP</label>
+                                <input type="text" id="home-cep" placeholder="00000-000" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Coberturas</label>
+                                <div class="checkbox-group">
+                                    <label><input type="checkbox" name="home-coverage" value="incendio" checked> Incêndio</label>
+                                    <label><input type="checkbox" name="home-coverage" value="roubo"> Roubo</label>
+                                    <label><input type="checkbox" name="home-coverage" value="danos-eletricos"> Danos Elétricos</label>
+                                    <label><input type="checkbox" name="home-coverage" value="vendaval"> Vendaval</label>
+                                </div>
+                            </div>
+                            <button type="button" class="btn btn-secondary" id="simulate-home-insurance">Simular</button>
+                        </form>
+                        <div id="home-insurance-result" class="simulation-result hidden">
+                            <h4>Resultado da Simulação</h4>
+                            <div class="result-item">
+                                <span class="result-label">Valor Mensal:</span>
+                                <span class="result-value" id="home-insurance-monthly">R$ 0,00</span>
+                            </div>
+                            <div class="result-item">
+                                <span class="result-label">Valor Anual:</span>
+                                <span class="result-value" id="home-insurance-yearly">R$ 0,00</span>
+                            </div>
+                            <button class="btn btn-primary" id="contract-home-insurance">Contratar</button>
+                        </div>
+                    </div>
+
+                    <!-- Seguro Auto Tab -->
+                    <div id="seguro-auto" class="tab-content">
+                        <h3>Seguro Auto</h3>
+                        <form id="seguro-auto-form">
+                            <div class="form-group">
+                                <label>Marca</label>
+                                <select id="car-brand" required>
+                                    <option value="">Selecione</option>
+                                    <option value="fiat">Fiat</option>
+                                    <option value="volkswagen">Volkswagen</option>
+                                    <option value="chevrolet">Chevrolet</option>
+                                    <option value="toyota">Toyota</option>
+                                    <option value="honda">Honda</option>
+                                    <option value="hyundai">Hyundai</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Modelo</label>
+                                <input type="text" id="car-model" placeholder="Ex: Civic, Corolla..." required>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Ano</label>
+                                    <input type="number" id="car-year" placeholder="2024" min="1990" max="2025" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Valor (R$)</label>
+                                    <input type="number" id="car-value" placeholder="0,00" step="1000" min="10000" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>CEP</label>
+                                <input type="text" id="car-cep" placeholder="00000-000" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Idade do Condutor Principal</label>
+                                <input type="number" id="driver-age" placeholder="18" min="18" max="100" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Coberturas</label>
+                                <div class="checkbox-group">
+                                    <label><input type="checkbox" name="car-coverage" value="colisao" checked> Colisão</label>
+                                    <label><input type="checkbox" name="car-coverage" value="roubo" checked> Roubo/Furto</label>
+                                    <label><input type="checkbox" name="car-coverage" value="terceiros" checked> Danos a Terceiros</label>
+                                    <label><input type="checkbox" name="car-coverage" value="vidros"> Vidros</label>
+                                </div>
+                            </div>
+                            <button type="button" class="btn btn-secondary" id="simulate-car-insurance">Simular</button>
+                        </form>
+                        <div id="car-insurance-result" class="simulation-result hidden">
+                            <h4>Resultado da Simulação</h4>
+                            <div class="result-item">
+                                <span class="result-label">Valor Mensal:</span>
+                                <span class="result-value" id="car-insurance-monthly">R$ 0,00</span>
+                            </div>
+                            <div class="result-item">
+                                <span class="result-label">Valor Anual:</span>
+                                <span class="result-value" id="car-insurance-yearly">R$ 0,00</span>
+                            </div>
+                            <button class="btn btn-primary" id="contract-car-insurance">Contratar</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" id="modal-close">&times;</button>
+            <div class="modal-icon" id="modal-icon">✓</div>
+            <h3 class="modal-title" id="modal-title">Título</h3>
+            <p class="modal-message" id="modal-message">Mensagem</p>
+            <div class="modal-actions">
+                <button class="btn btn-primary" id="modal-confirm">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settings-modal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" id="settings-modal-close">&times;</button>
+            <h3 class="modal-title">Configurações</h3>
+            <div class="settings-section">
+                <h4>Perfil</h4>
+                <div class="settings-item">
+                    <div class="settings-item-info">
+                        <div class="settings-item-label">Nome</div>
+                        <div class="settings-item-description" id="settings-current-name">Usuário</div>
+                    </div>
+                    <button id="change-name-btn">Alterar</button>
+                </div>
+            </div>
+            <div class="settings-section">
+                <h4>Segurança</h4>
+                <div class="settings-item">
+                    <div class="settings-item-info">
+                        <div class="settings-item-label">Sair da Conta</div>
+                        <div class="settings-item-description">Encerrar sessão</div>
+                    </div>
+                    <button id="logout-from-settings" class="btn-logout">Sair</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="logout-menu" class="logout-menu">
+        <button id="logout-btn" class="logout-option">
+            <i data-lucide="log-out"></i>
+            <span>Sair da Conta</span>
+        </button>
+    </div>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script src="db.js"></script>
+    <script src="validators.js"></script>
+    <script src="auth-system.js"></script>
+    <script src="script.js"></script>
+    <script src="auth-integration.js"></script>
+</body>
+</html>
